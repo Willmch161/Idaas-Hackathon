@@ -1,0 +1,29 @@
+version: "3.8"
+services:
+  postgres:
+    image: postgres:15
+    environment:
+      POSTGRES_DB: idaas_db
+      POSTGRES_PASSWORD: password
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  backend:
+    build: ./backend
+    ports:
+      - "3001:3001"
+    environment:
+      DATABASE_URL: postgresql://postgres:password@postgres:5432/idaas_db
+      AI_SERVICE_URL: http://ai-service:8000
+    depends_on:
+      - postgres
+
+  ai-service:
+    build: ./ai-service
+    ports:
+      - "8000:8000"
+
+volumes:
+  postgres_data:

@@ -1,0 +1,40 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer utilities {
+  .glass-panel {
+    @apply bg-[#151e22]/60 backdrop-blur-xl border border-[#ffffff]/10 shadow-[0_8px_32px_0_rgba(0,0,0,0.5)];
+  }
+  
+  .glass-card {
+    @apply bg-[#192429]/70 backdrop-blur-2xl border border-[#ffffff]/5 shadow-[0_8px_32px_0_rgba(0,0,0,0.6)];
+  }
+
+  /* Add subtle neon hover effect to interactive cards */
+  .glass-card:hover {
+    @apply border-[#CCFF00]/30 shadow-[0_8px_32px_0_rgba(204,255,0,0.1)];
+  }
+
+  .animated-gradient-bg {
+    background: linear-gradient(-45deg, #0A0F11, #10181A, #0D1315, #121B1E);
+    background-size: 400% 400%;
+    animation: gradientBG 20s ease infinite;
+  }
+}
+
+@keyframes gradientBG {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+body {
+  @apply animated-gradient-bg text-slate-800 min-h-screen antialiased selection:bg-[#CCFF00]/30 selection:text-[#CCFF00];
+}
